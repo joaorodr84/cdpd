@@ -1,0 +1,11 @@
+{
+  "name": "cdpd",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Os Meus Direitos: a Convenção sobre os Direitos das Pessoas com Deficiência, ilustrada e em Leitura Fácil",
+  "scripts": {
+    "test": "node tools/check-data.js",
+    "build": "python3 tools/build-single.py",
+    "serve": "python3 -m http.server 8080"
+  }
+}

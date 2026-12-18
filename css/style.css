@@ -1,0 +1,123 @@
+:root{
+  --ink:#1c2430; --paper:#ffffff; --paper2:#eef3f8; --accent:#8ec1ea; --accent-ink:#0b3d66;
+  --line:#c9d3de; --link:#0b4f8a; --focus:#ffbf00; --card:#ffffff;
+  --fs:1.25rem;
+}
+html{font-size:100%}
+body.contraste{
+  --ink:#ffffff; --paper:#000000; --paper2:#14141a; --accent:#ffd400; --accent-ink:#000000;
+  --line:#ffffff; --link:#8fd0ff; --card:#000000;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper2); color:var(--ink);
+  font-family:Verdana,"Trebuchet MS",Arial,sans-serif;
+  font-size:var(--fs); line-height:1.7; letter-spacing:.01em;
+}
+body.contraste{background:#000}
+a{color:var(--link)}
+:focus-visible{outline:4px solid var(--focus); outline-offset:3px}
+.salto{position:absolute; left:-999px; top:0; background:var(--paper); padding:.5rem 1rem; z-index:20}
+.salto:focus{left:0}
+
+.topo{background:var(--paper); border-bottom:3px solid var(--ink); position:sticky; top:0; z-index:10}
+.topo-in{max-width:68rem; margin:0 auto; padding:.6rem 1rem; display:flex; flex-wrap:wrap; gap:.6rem 1.2rem; align-items:center; justify-content:space-between}
+.marca{display:flex; align-items:center; gap:.6rem; text-decoration:none; color:var(--ink); font-weight:700; font-size:1.2rem}
+.ferramentas{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+.grupo-f{display:flex; gap:.25rem}
+button,.btn{
+  font:inherit; font-size:1rem; font-weight:700; color:var(--ink); background:var(--paper);
+  border:3px solid var(--ink); border-radius:.6rem; padding:.35rem .8rem; cursor:pointer; min-height:2.75rem; min-width:2.75rem;
+  text-decoration:none; display:inline-flex; align-items:center; gap:.5rem; line-height:1.2;
+}
+button:hover,.btn:hover{background:var(--accent); color:var(--accent-ink)}
+button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink)}
+.lnk-sobre{font-weight:700; font-size:1rem; padding:.5rem .6rem}
+
+main{max-width:68rem; margin:0 auto; padding:1.5rem 1rem 3rem}
+main:focus{outline:none}
+h1{font-size:2.1rem; line-height:1.25; margin:.2rem 0 1rem}
+h2{font-size:1.6rem; line-height:1.3; margin:2rem 0 .8rem}
+h3{font-size:1.3rem; margin:1.2rem 0 .5rem}
+p{margin:.6rem 0; max-width:42rem}
+
+.painel{background:var(--card); border:3px solid var(--ink); border-radius:1rem; padding:1.2rem 1.4rem}
+.intro{display:grid; gap:1rem}
+.intro ul{padding-left:1.2rem; margin:.4rem 0}
+.intro li{margin:.4rem 0}
+.intro p{margin:.15rem 0}
+
+.pesquisa{margin:1.4rem 0 .4rem; display:flex; flex-wrap:wrap; gap:.6rem; align-items:center}
+.pesquisa label{font-weight:700}
+.pesquisa input{font:inherit; font-size:1.1rem; padding:.55rem .8rem; border:3px solid var(--ink); border-radius:.6rem; background:var(--paper); color:var(--ink); flex:1 1 16rem; max-width:28rem}
+.sem-res{font-weight:700}
+
+.sec{margin-top:2rem}
+.sec h2{border-left:14px solid var(--cor,var(--accent)); padding-left:.7rem; margin-top:0}
+.grelha{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr)); gap:1rem}
+.cartao{
+  display:flex; flex-direction:column; gap:.4rem; height:100%;
+  background:var(--card); border:3px solid var(--ink); border-top:12px solid var(--cor,var(--accent)); border-radius:1rem; padding:.8rem 1rem 1rem;
+  text-decoration:none; color:var(--ink);
+}
+.cartao:hover{background:var(--paper2); transform:translateY(-2px)}
+.cartao .num{font-size:.95rem; font-weight:700}
+.cartao .tit{font-size:1.15rem; font-weight:700; line-height:1.35}
+.cartao svg{width:72px; height:72px}
+.cartao{--accent:var(--cor)}
+body.contraste .cartao{--accent:#ffd400}
+
+.migalhas{font-size:1rem; margin-bottom:.4rem}
+.cab-art{display:flex; flex-wrap:wrap; gap:1rem 1.4rem; align-items:center; margin-bottom:.8rem}
+.cab-art .ico{flex:0 0 auto; width:120px; height:120px; background:var(--card); border:3px solid var(--ink); border-radius:1.2rem; display:grid; place-items:center; --accent:var(--cor)}
+body.contraste .cab-art .ico{--accent:#ffd400}
+.cab-art .ico svg{width:92px; height:92px}
+.cab-art .tx{flex:1 1 18rem}
+.etiq{display:inline-block; font-weight:700; background:var(--cor,var(--accent)); color:#fff; padding:.15rem .8rem; border-radius:2rem; font-size:1rem}
+body.contraste .etiq{background:#ffd400; color:#000}
+.acoes{display:flex; flex-wrap:wrap; gap:.6rem; margin:.8rem 0 1.2rem}
+
+.pontos{list-style:none; padding:0; margin:0}
+.pontos li{display:flex; gap:.9rem; align-items:flex-start; padding:.8rem 0; border-bottom:2px dashed var(--line); max-width:46rem; font-size:1.1em}
+.pontos li:last-child{border-bottom:0}
+.pontos .bola{flex:0 0 2.2rem; height:2.2rem; border-radius:50%; background:var(--cor,var(--accent)); color:#fff; font-weight:700; display:grid; place-items:center; font-size:1rem; margin-top:.15rem}
+body.contraste .pontos .bola{background:#ffd400; color:#000}
+
+.caixa{margin-top:1.2rem; border:3px solid var(--ink); border-radius:1rem; padding:1rem 1.3rem; background:var(--card)}
+.caixa h2{font-size:1.25rem; margin:0 0 .4rem}
+.caixa.exemplo{border-style:dashed}
+.caixa dl{margin:0}
+.caixa dt{font-weight:700; margin-top:.6rem}
+.caixa dd{margin:.1rem 0 0}
+
+details.oficial{margin-top:1.6rem; border:3px solid var(--ink); border-radius:1rem; background:var(--card)}
+details.oficial summary{cursor:pointer; padding:.9rem 1.3rem; font-weight:700; font-size:1.15rem; list-style:none; display:flex; justify-content:space-between; gap:1rem}
+details.oficial summary::after{content:"＋"; font-size:1.4rem}
+details.oficial[open] summary::after{content:"−"}
+details.oficial .corpo{padding:0 1.3rem 1.2rem; font-size:1rem; line-height:1.75}
+.aviso-of{background:var(--paper2); border-left:8px solid var(--ink); padding:.7rem 1rem; margin:.6rem 0}
+.corpo p.par{margin:.5rem 0; max-width:48rem}
+
+.nav-art{display:flex; flex-wrap:wrap; justify-content:space-between; gap:.8rem; margin-top:2rem}
+
+.rodape{border-top:3px solid var(--ink); background:var(--paper); padding:1rem; text-align:center; font-size:.95rem}
+.rodape p{margin:.2rem auto; max-width:none}
+
+@media (max-width:40rem){
+  h1{font-size:1.7rem}
+  .cab-art .ico{width:92px; height:92px}
+  .cab-art .ico svg{width:70px; height:70px}
+}
+@media print{
+  .topo,.rodape,.acoes,.nav-art,.pesquisa{display:none}
+  body{background:#fff; color:#000; --fs:14pt}
+  details.oficial .corpo{display:block}
+}
+@media (prefers-reduced-motion:no-preference){
+  .cartao{transition:transform .12s, background .12s}
+}
+
+/* Ícones */
+svg .a{fill:var(--accent)}
+svg .b{fill:var(--paper2)}
+body.contraste svg .b{fill:#000}
