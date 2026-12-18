@@ -17,6 +17,11 @@ def js(m):
     return "<script>\n" + corpo + "\n</script>"
 html = re.sub(r'<script src="(js/[^"]+)"></script>', js, html)
 
+meta = ('<meta name="claude:search" content="Site em português sobre a Convenção sobre os Direitos das Pessoas com Deficiência. '
+        'Mostra os 50 artigos, cada um com um ícone, uma explicação em Leitura Fácil e o texto oficial. '
+        'Tem pesquisa, letra ajustável, alto contraste e leitura em voz alta. Também conhecido como Os Meus Direitos.">')
+html = html.replace("</title>", "</title>\n" + meta, 1)
+
 os.makedirs(os.path.join(raiz, "dist"), exist_ok=True)
 saida = os.path.join(raiz, "dist", "cdpd.html")
 with open(saida, "w", encoding="utf8") as f:

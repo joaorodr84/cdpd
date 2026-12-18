@@ -3,7 +3,7 @@
 Cada tarefa tem um ID da forma `CDPD-<n>`. Os IDs atribuem-se uma só vez, nunca
 se reutilizam e nunca se renumeram.
 
-**Próximo ID a atribuir: `CDPD-9`**
+**Próximo ID a atribuir: `CDPD-10`**
 
 Se este ficheiro e o histórico discordarem, o histórico ganha:
 
@@ -28,3 +28,4 @@ git log --oneline | grep -oE 'CDPD-[0-9]+' | sort -t- -k2 -n | tail -1
 | ID | Tarefa | Estado | Data | Commit |
 | --- | --- | --- | --- | --- |
 | CDPD-1 | Site inicial: 50 artigos com ícone, Leitura Fácil e texto oficial; pesquisa, tamanho de letra, alto contraste e leitura em voz alta | done | 18 de dezembro de 2026 | — |
+| CDPD-9 | Rotas com hash simples (`#artigo-12`) e botão de imprimir escondido dentro de molduras, para a versão publicada como página única | done | 18 de dezembro de 2026 | — |

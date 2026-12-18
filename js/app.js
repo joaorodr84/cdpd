@@ -51,7 +51,7 @@
   /* ---------- páginas ---------- */
   function cartao(a) {
     var g = grupoDe(a);
-    var ln = el("a", { class: "cartao", href: "#/artigo/" + a.n, style: "--cor:" + g.cor });
+    var ln = el("a", { class: "cartao", href: "#artigo-" + a.n, style: "--cor:" + g.cor });
     ln.innerHTML = window.iconeSVG(a.i);
     ln.appendChild(el("span", { class: "num", text: "Artigo " + a.n + ".º" }));
     ln.appendChild(el("span", { class: "tit", text: a.s }));
@@ -144,7 +144,7 @@
     u.rate = 0.9;
     u.onend = u.onerror = function () { btn.textContent = "🔊 Ouvir este artigo"; };
     btn.textContent = "⏹ Parar de ouvir";
-    window.speechSynthesis.speak(u);
+    try { window.speechSynthesis.speak(u); } catch (e) { btn.textContent = "🔊 Ouvir este artigo"; }
   }
 
   function paginaArtigo(n) {
@@ -155,7 +155,7 @@
     var wrap = el("article", { style: "--cor:" + g.cor });
 
     wrap.appendChild(el("p", { class: "migalhas" }, [
-      el("a", { href: "#/", text: "← Todos os artigos" })
+      el("a", { href: "#inicio", text: "← Todos os artigos" })
     ]));
 
     var cab = el("div", { class: "cab-art" });
@@ -174,9 +174,13 @@
       bv.onclick = function () { lerEmVozAlta(a, bv); };
       acoes.appendChild(bv);
     }
-    var bi = el("button", { type: "button", text: "🖨 Imprimir" });
-    bi.onclick = function () { window.print(); };
-    acoes.appendChild(bi);
+    var dentroDeMoldura = false;
+    try { dentroDeMoldura = window.self !== window.top; } catch (e) { dentroDeMoldura = true; }
+    if (!dentroDeMoldura) {
+      var bi = el("button", { type: "button", text: "🖨 Imprimir" });
+      bi.onclick = function () { window.print(); };
+      acoes.appendChild(bi);
+    }
     wrap.appendChild(acoes);
 
     var sec = el("section", { class: "painel", "aria-labelledby": "h-lf" });
@@ -210,8 +214,8 @@
 
     var nav = el("nav", { class: "nav-art", "aria-label": "Artigo anterior e seguinte" });
     var ant = DATA[a.n - 2], seg = DATA[a.n];
-    nav.appendChild(ant ? el("a", { class: "btn", href: "#/artigo/" + ant.n, text: "← Artigo " + ant.n + ".º" }) : el("span"));
-    nav.appendChild(seg ? el("a", { class: "btn", href: "#/artigo/" + seg.n, text: "Artigo " + seg.n + ".º →" }) : el("span"));
+    nav.appendChild(ant ? el("a", { class: "btn", href: "#artigo-" + ant.n, text: "← Artigo " + ant.n + ".º" }) : el("span"));
+    nav.appendChild(seg ? el("a", { class: "btn", href: "#artigo-" + seg.n, text: "Artigo " + seg.n + ".º →" }) : el("span"));
     wrap.appendChild(nav);
     main.appendChild(wrap);
   }
@@ -219,7 +223,7 @@
   function paginaSobre() {
     document.title = "Sobre este site — " + TITULO;
     var w = el("div");
-    w.appendChild(el("p", { class: "migalhas" }, [el("a", { href: "#/", text: "← Todos os artigos" })]));
+    w.appendChild(el("p", { class: "migalhas" }, [el("a", { href: "#inicio", text: "← Todos os artigos" })]));
     w.appendChild(el("h1", { text: "Sobre este site", tabindex: "-1", id: "h1-art" }));
     var p1 = el("section", { class: "painel" });
     [
@@ -250,7 +254,7 @@
   function pagina404() {
     document.title = "Página não encontrada — " + TITULO;
     main.appendChild(el("h1", { text: "Página não encontrada", tabindex: "-1", id: "h1-art" }));
-    main.appendChild(el("p", {}, [el("a", { href: "#/", text: "Voltar ao início" })]));
+    main.appendChild(el("p", {}, [el("a", { href: "#inicio", text: "Voltar ao início" })]));
   }
 
   /* ---------- encaminhamento ---------- */
@@ -258,11 +262,11 @@
   function rota() {
     pararVoz();
     main.innerHTML = "";
-    var h = location.hash.replace(/^#/, "") || "/";
-    var m = h.match(/^\/artigo\/(\d+)$/);
-    if (h === "/" || h === "") paginaInicio();
+    var h = location.hash.replace(/^#/, "") || "inicio";
+    var m = h.match(/^artigo-(\d+)$/);
+    if (h === "inicio") paginaInicio();
     else if (m) paginaArtigo(parseInt(m[1], 10));
-    else if (h === "/sobre") paginaSobre();
+    else if (h === "sobre") paginaSobre();
     else pagina404();
     if (!primeira) {
       window.scrollTo(0, 0);

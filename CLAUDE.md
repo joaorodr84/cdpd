@@ -9,7 +9,7 @@ dependências), pronto para o GitHub Pages.
 
 | Caminho | O que é |
 | --- | --- |
-| `index.html`, `css/style.css` | Página única, navegação por `#/…` |
+| `index.html`, `css/style.css` | Página única, navegação por `#inicio`, `#artigo-12`, `#sobre` |
 | `js/data.js` | Os 50 artigos: título simples, pontos em Leitura Fácil, exemplo, palavras difíceis, grupo, ícone |
 | `js/icons.js` | Os ícones SVG, desenhados para este projeto (grelha 64×64) |
 | `js/oficial.js` | **Gerado.** Texto oficial de cada artigo, extraído do PDF. Não editar à mão |
